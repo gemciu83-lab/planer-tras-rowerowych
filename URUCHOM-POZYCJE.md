@@ -1,4 +1,4 @@
-# Udostępnianie pozycji w Planerze 3.29
+# Udostępnianie pozycji w Planerze 3.30
 
 ## Szybka próba na komputerze
 

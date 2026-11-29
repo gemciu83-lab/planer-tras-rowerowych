@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Planer tras rowerowych",
+  "short_name": "Planer tras",
+  "description": "Planowanie tras rowerowych i spacerów, mapa, GPS i nagrywanie GPX.",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#142c2c",
+  "background_color": "#14252a",
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

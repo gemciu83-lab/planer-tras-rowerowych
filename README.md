@@ -1,4 +1,4 @@
-# Planer tras rowerowych 3.29
+# Planer tras rowerowych 3.30
 
 ## Współrzędne pod kursorem
 
@@ -275,3 +275,11 @@ Kliknij **Porównaj mapy**. Dwie listy pozwalają niezależnie wybrać mapę po 
 Otwórz **Wyprawa → Symulacja trasy** i kliknij **Symuluj trasę**. Żółty punkt porusza się po wyznaczonym śladzie, a liczniki w panelu i kafelkach mapy pokazują symulowany dystans, czas i kalorie aktywne. Dostępne są pauza/wznowienie, przewijanie, przyspieszenie ×10–×500 i podążanie mapy za punktem. Zatwierdzone postoje zatrzymują punkt i zwiększają czas. Dodatkowy ogólny zapas postojów nie ma przypisanej lokalizacji, więc symulacja go pomija.
 
 Przyrost energii pochodzi z dotychczasowego modelu jazdy lub spaceru na poszczególnych odcinkach; między próbkami jest interpolowany. Jeśli brakuje wymaganej prognozy wiatru, kalorie pozostają niedostępne. Zmiana trasy lub parametrów kończy symulację. Po zakończeniu przywracane są zwykłe liczniki planu. Symulacja wymaga zakończenia rzeczywistej wyprawy, nagrywania i centrowania GPS. Działa bez odczytu GPS, a nagranie GPS pozostaje oddzielnym śladem. Przejście karty w tło wstrzymuje animację.
+
+## Instalacja na telefonie
+
+Wgraj na GitHub Pages całą zawartość pakietu, w tym **manifest.webmanifest** i wszystkie pliki folderu **assets**. Otwórz opublikowany adres HTTPS w przeglądarce telefonu. **Zainstaluj aplikację** w menu planera otworzy okno instalacji, jeśli przeglądarka je udostępni, albo pokaże instrukcję dla Androida i iPhone'a. Ikona roweru pojawi się na ekranie telefonu, a planer uruchomi się w samodzielnym oknie. W otwartym oknie aplikacji przycisk instalacji jest schowany.
+
+Android/Chrome: menu **⋮ → Zainstaluj i utwórz skrót → Zainstaluj**. W zależności od wersji przeglądarki nazwa opcji może brzmieć **Dodaj do ekranu głównego** lub **Zainstaluj aplikację**. iPhone/Safari: **Udostępnij → Dodaj do ekranu głównego**, następnie **Otwórz jako aplikację**, jeśli jest dostępne, i **Dodaj**. Mapy i routing korzystają z internetu.
+
+[Instalacja aplikacji w Chrome](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=pl) · [Instalacja w Safari](https://support.apple.com/guide/iphone/iphea86e5236/ios) · [Manifest aplikacji](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable)
