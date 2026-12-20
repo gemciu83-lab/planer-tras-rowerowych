@@ -621,3 +621,4 @@ journeyControls=initJourney(map);
 mapComparison=initMapComparison(map);
 
 initAppInstallation();
+initHistory();
