@@ -2,6 +2,16 @@
  'use strict';
  const km=(a,b)=>{const r=Math.PI/180,d=(b[1]-a[1])*r,e=(b[0]-a[0])*r,t=Math.sin(d/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(e/2)**2;return 6371*2*Math.atan2(Math.sqrt(t),Math.sqrt(Math.max(0,1-t)))};
  const meters=cs=>{let n=0;return cs.map((c,i)=>{if(i)n+=km(cs[i-1],c)*1000;return n})};
+ function readPoint(node){
+  const latText=node.getAttribute('lat'),lonText=node.getAttribute('lon'),lat=Number(latText),lon=Number(lonText);
+  if(!latText?.trim()||!lonText?.trim()||!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)throw Error('Nieprawidłowe współrzędne w GPX.');
+  const raw=node.getElementsByTagNameNS('*','ele')[0]?.textContent.trim(),height=Number(raw);
+  return raw&&Number.isFinite(height)?[lon,lat,height]:[lon,lat];
+ }
+ function readTime(node){
+  const raw=node.getElementsByTagNameNS('*','time')[0]?.textContent.trim();
+  return raw&&/^\d{4}-\d\d-\d\dT/.test(raw)&&Number.isFinite(Date.parse(raw))?Date.parse(raw):null;
+ }
  function parse(doc,segmentIndex){
   if(doc.getElementsByTagNameNS('*','parsererror').length||doc.getElementsByTagNameNS('*','gpx').length!==1)throw Error('Nieprawidłowy plik GPX.');
   const segments=Array.from(doc.getElementsByTagNameNS('*','trkseg')).filter(s=>s.getElementsByTagNameNS('*','trkpt').length);
@@ -11,13 +21,8 @@
   if(!tracks.length&&routes.length>1)throw Error('Plik ma kilka oddzielnych tras. Wczytaj jedną trasę GPX.');
   const nodes=tracks.length?tracks:Array.from(doc.getElementsByTagNameNS('*','rtept'));
   if(nodes.length<2||nodes.length>150000)throw Error('GPX musi zawierać od 2 do 150 000 punktów śladu lub trasy.');
-  const track=nodes.map(n=>{
-   const latText=n.getAttribute('lat'),lonText=n.getAttribute('lon'),lat=Number(latText),lon=Number(lonText);
-   if(!latText?.trim()||!lonText?.trim()||!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)throw Error('Nieprawidłowe współrzędne w GPX.');
-   const raw=n.getElementsByTagNameNS('*','ele')[0]?.textContent.trim(),height=Number(raw);
-   return raw&&Number.isFinite(height)?[lon,lat,height]:[lon,lat];
-  });
-  const times=nodes.map(n=>{const raw=n.getElementsByTagNameNS('*','time')[0]?.textContent.trim();return raw&&/^\d{4}-\d\d-\d\dT/.test(raw)&&Number.isFinite(Date.parse(raw))?Date.parse(raw):null});
+  const track=nodes.map(readPoint);
+  const times=nodes.map(readTime);
   const extensions={};if(segmentIndex===undefined)for(const name of ['totalDistance','totalTime','cumulativeClimb','cumulativeDecrease']){const raw=doc.getElementsByTagNameNS('*',name)[0]?.textContent.trim();if(raw&&Number.isFinite(Number(raw)))extensions[name]=Number(raw)}
   return {track,recording:root.PlannerAnalysis?.recording(track,times,extensions)||null,name:doc.getElementsByTagNameNS('*','name')[0]?.textContent.slice(0,100)||''};
  }
@@ -90,5 +95,5 @@
   const known=[];track.forEach((c,i)=>{const height=Number.isFinite(c[2])?c[2]:values.get(i);if(Number.isFinite(height))known.push({index:i,meters:ds[i],height})});if(!known.length)throw Error('Brak danych wysokości.');
   let right=0;return track.map((c,i)=>{if(Number.isFinite(c[2]))return c.slice();while(right<known.length-1&&known[right].index<i)right++;const b=known[right],a=known[Math.max(0,right-1)],fraction=Math.max(0,Math.min(1,(ds[i]-a.meters)/(b.meters-a.meters||1)));return [c[0],c[1],a.height+(b.height-a.height)*fraction]});
  }
- root.PlannerGPX={parse,controls,validIndices,plan,merge,elevationSamples,applyElevations};
+ root.PlannerGPX={parse,readPoint,readTime,controls,validIndices,plan,merge,elevationSamples,applyElevations};
 })(typeof globalThis!=='undefined'?globalThis:this);

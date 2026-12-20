@@ -1,4 +1,12 @@
-# Planer tras rowerowych 3.30
+# Planer tras rowerowych 3.31
+
+## Historia śladów z zegarka
+
+Wybierz **Moje ślady → Wgraj GPX**. Możesz zaznaczyć kilka plików naraz. Planer odczyta datę i rodzaj aktywności z nagrania, jeśli te dane są dostępne. Rodzaj możesz też wskazać podczas importu lub zmienić później na liście.
+
+Widok **Mapa gęstości** pokazuje, ile wgranych aktywności przebiegało przez każdy obszar. Jeden plik liczy się w danym miejscu raz. Widok **Ślady tras** pokazuje przebiegi rowerowe i piesze. Filtry aktywności oraz miesiąca lub roku zmieniają mapę, listę i sumę kilometrów.
+
+Historia i oryginały GPX są przechowywane lokalnie w przeglądarce. Zmiana przeglądarki, adresu strony lub wyczyszczenie danych witryny może spowodować utratę dostępu do tej historii. Import do historii nie zmienia trasy otwartej w planerze.
 
 ## Współrzędne pod kursorem
 

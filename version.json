@@ -1,11 +1,11 @@
 {
   "app": "planer-tras-rowerowych",
-  "version": "3.30.0",
-  "indexSHA": "b76e60b6a28f7156e7a7baf8d6480aa81fdfd88bc91fa76ed205f3966a02e47d",
+  "version": "3.31.0",
+  "indexSHA": "d6a099c487627ac8a13beb321143cbe0e4924214206165f9aae7b3288c3e8e16",
   "assets": [
     {
       "path": "assets/app.js",
-      "sha256": "8d77edc57b4b86e1f0d5b8f404bc1daa832c4fe77909ce80abef11b71f8c094d"
+      "sha256": "6efb6c21fa5cd2e66a634890dd6d06fce4b783712c790f4512a14ad6485e3c28"
     },
     {
       "path": "assets/leaflet.css",
@@ -29,7 +29,7 @@
     },
     {
       "path": "assets/planner-compute.js",
-      "sha256": "c0f09e86459dba496b9ab17a2429ab688bff195adb8a837e42deda9e10d72eb0"
+      "sha256": "9bee351114bc5c1c900ed8b1ad8130c7748da20b5821b1436fe4b7d4349f63de"
     },
     {
       "path": "assets/planner-coordinates.js",
@@ -61,7 +61,19 @@
     },
     {
       "path": "assets/planner-gpx.js",
-      "sha256": "1eb085d2634060a33ccd4b27c1f9d36ce702b69e724b0dcadb624bec8ab6e159"
+      "sha256": "6ee66fbfe55b7c023aa1031449e716ca21273ca5f73f6540938b671078ac4930"
+    },
+    {
+      "path": "assets/planner-history-ui.js",
+      "sha256": "3c51a51da50890bfa4f2e30f10159f1d7d48dfbcef5c74d96ec97eb4050c54df"
+    },
+    {
+      "path": "assets/planner-history-worker.js",
+      "sha256": "49660f90e674f0a4ac91aa44b9e94d8a10d64fb7191824f44803fb33ca85c8d9"
+    },
+    {
+      "path": "assets/planner-history.js",
+      "sha256": "683ce881b3c1094bbd2b9436c5953e0438c0cd791946ef655ffc4a5b18d012f1"
     },
     {
       "path": "assets/planner-hybrid-ui.js",
@@ -105,7 +117,7 @@
     },
     {
       "path": "assets/planner-mobile.js",
-      "sha256": "54e009d656c077a5d1301bca4537e98722c8af3a5e3fd5484d3244e93d73e43e"
+      "sha256": "6fb92141c344c9d4564adb9446e0859e53aca48d13484326dbf144b4e6698d3a"
     },
     {
       "path": "assets/planner-network.js",
@@ -113,7 +125,7 @@
     },
     {
       "path": "assets/planner-release.js",
-      "sha256": "61648931562e49cda9a52adc15fce9a845ba13518d9302c983b168f45ecf64ef"
+      "sha256": "9b421dcfa153b86e15e693864baa7e21186af0d7127a2f35e22661df180bb75c"
     },
     {
       "path": "assets/planner-rests.js",
@@ -149,11 +161,11 @@
     },
     {
       "path": "assets/planner-worker.js",
-      "sha256": "7952ee2cd89c06c5b198e80bc83763bddc70c894cca34e26ade97ad3c8d93e72"
+      "sha256": "07c998893fa5478ed7b055fc2c6e75937e41c2a7baeb0c9c8426de3b2a8c31a2"
     },
     {
       "path": "assets/planner.css",
-      "sha256": "0b757ef7d9257ea91c2cb0b2116f6d73434ecf15b3d043963c515a40b855b600"
+      "sha256": "44525f1ebc25390ff57c328006b7710ab9ba536bd8c5467e8bba8cbdce44b8f3"
     }
   ],
   "resources": [
